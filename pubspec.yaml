@@ -1,0 +1,37 @@
+name: gamedex_dart
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+# 🎮 Sección de Flutter: Se configura en la Columna 1
+flutter:
+  uses-material-design: true
+
+  # 🖼️ HABILITACIÓN DE IMÁGENES (Sangría: 2 espacios)
+  assets:
+    - assets/images/                # (Sangría: 4 espacios)
+
+  # ✍️ REQUERIMIENTO: Assets (Fuentes - Sangría: 2 espacios)
+  # (Compañeros deben meter archivos .ttf en assets/fonts/)
+  # fonts:
+  #   - family: Montserrat
+  #     fonts:
+  #       - asset: assets/fonts/Montserrat-Regular.ttf
+  #       - asset: assets/fonts/Montserrat-Bold.ttf
+  #         weight: 700
