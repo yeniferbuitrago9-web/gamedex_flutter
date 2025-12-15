@@ -8,29 +8,25 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('🕹️ GameDex'),
-        backgroundColor: Colors.indigo.shade800,
+        backgroundColor: Colors.indigo,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          mainAxisSize: MainAxisSize.min, // Arreglo para SingleChildScrollView
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // REQUERIMIENTO: Decorador (Container Avanzado)
+            // ===== Banner principal (Container avanzado + Asset) =====
             Container(
               height: 200,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15.0),
-                color: Colors.blueGrey.shade100,
-                boxShadow: const [ // Uso de const para optimizar
-                  // Sombras avanzadas
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black26,
+                    blurRadius: 8,
                     offset: Offset(0, 4),
-                    blurRadius: 8.0,
                   ),
                 ],
-                // REQUERIMIENTO: Importador de Recursos (Assets - Imagen)
                 image: const DecorationImage(
                   image: AssetImage('assets/images/banner_principal.webp'),
                   fit: BoxFit.cover,
@@ -39,18 +35,19 @@ class HomeScreen extends StatelessWidget {
               alignment: Alignment.center,
               child: const Text(
                 '¡Compra, Vende e Intercambia tus Juegos!',
-                textAlign: TextAlign.center, // Alineación de texto
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 24,
+                  fontSize: 22,
                   fontWeight: FontWeight.bold,
                   shadows: [Shadow(blurRadius: 10, color: Colors.black)],
                 ),
               ),
             ),
+
             const SizedBox(height: 30),
 
-            // REQUERIMIENTO: Arquitecto de Layouts (Row, Expanded)
+            // ===== Botones principales (Row + Expanded) =====
             Row(
               children: [
                 Expanded(
@@ -58,7 +55,6 @@ class HomeScreen extends StatelessWidget {
                     titulo: 'Ver Catálogo',
                     icono: Icons.list,
                     onTap: () {
-                      // REQUERIMIENTO: Navegador
                       Navigator.pushNamed(context, '/catalogo');
                     },
                   ),
@@ -69,35 +65,34 @@ class HomeScreen extends StatelessWidget {
                     titulo: 'Publicar Juego',
                     icono: Icons.add_box,
                     onTap: () {
-                      // 🔥 REQUERIMIENTO: Navegador (FUNCIONALIDAD ACTUALIZADA) 🔥
-                      // Navega a la pantalla de agregar producto que creamos
                       Navigator.pushNamed(context, '/agregar');
                     },
                   ),
                 ),
               ],
             ),
+
             const SizedBox(height: 30),
 
+            // ===== Título sección =====
             const Text(
               '🎮 Ofertas de la Semana',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                fontFamily: 'Roboto',
-              ),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
+
             const SizedBox(height: 10),
 
-            // REQUERIMIENTO: Arquitecto de Layouts (Flexible)
-            Flexible(
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey.shade300),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Text('Aquí iría un carrusel de ofertas...'),
+            // ===== Caja informativa (SIN Flexible, SIN errores) =====
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Colors.grey.shade300),
+              ),
+              child: const Text(
+                'Aquí se mostrarán los juegos en promoción de la semana.',
+                textAlign: TextAlign.center,
               ),
             ),
           ],
@@ -107,7 +102,7 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-// Widget auxiliar para los botones de acción, se mantiene igual de sencillo
+// ===== Widget auxiliar para botones =====
 class _BotonAccion extends StatelessWidget {
   final String titulo;
   final IconData icono;
@@ -122,16 +117,21 @@ class _BotonAccion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 5,
+      elevation: 4,
       child: InkWell(
+        borderRadius: BorderRadius.circular(4),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 8.0),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
           child: Column(
             children: [
               Icon(icono, size: 40, color: Colors.indigo),
               const SizedBox(height: 8),
-              Text(titulo, textAlign: TextAlign.center),
+              Text(
+                titulo,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),

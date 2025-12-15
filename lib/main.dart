@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'screens/agregar_producto_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/catalogo_screen.dart';
-import 'screens/detalle_screen.dart'; 
+import 'screens/detalle_screen.dart';
 
 void main() => runApp(const VideojuegosApp());
 
@@ -23,9 +23,6 @@ class VideojuegosApp extends StatelessWidget {
         '/': (context) => const HomeScreen(),
         '/catalogo': (context) => const CatalogoScreen(),
         '/agregar': (context) => const AgregarProductoScreen(),
-        '/': (context) => const HomeScreen(),
-        '/catalogo': (context) => const CatalogoScreen(),
-        // Usaremos rutas anónimas para la pantalla de detalle para pasar el objeto
       },
     );
   }
